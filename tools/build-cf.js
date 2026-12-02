@@ -81,7 +81,7 @@ for (const u of units) {
   }
   outUnits.push({ n: u.n, t: u.title, tz: cards.slice(0, 3).map(c => c.w).join(" · ") + " …", c: cards });
 }
-const bankInfo = { id: "c", name: "易混淆字 Confusables", zh: "形近・字根誤導・熟字僻義・易混用法・字根形近", ul: "Set" };
+const bankInfo = { id: "c", name: "易混淆字 Confusables", zh: "形近・字根誤導・熟字僻義・易混用法・字根形近・同根異首", ul: "Set" };
 const json = Buffer.from(JSON.stringify(Object.assign({}, bankInfo, { units: outUnits })));
 const iv = crypto.randomBytes(12), ci = crypto.createCipheriv("aes-256-gcm", KEY, iv);
 const enc = Buffer.concat([iv, ci.update(json), ci.final(), ci.getAuthTag()]);
