@@ -43,8 +43,11 @@ async function loadBanks() {
     c.bank = B.id; c.unit = u.n; c.i = i; c.k = c.w.toLowerCase(); c.pg = (c.p.match(/[a-z]+/i) || [""])[0].toLowerCase().replace("vb", "v");
     CARDS.push(c); (INDEX[c.k] = INDEX[c.k] || []).push(c);
   })));
+  FAMS = {};                                     // 同字根: root label -> every word in the app with that root
+  CARDS.forEach(c => { if (c.rf) { const f = FAMS[c.rf[0]] = FAMS[c.rf[0]] || []; if (!f.includes(c.k)) f.push(c.k); } });
   ready = true;
 }
+let FAMS = {};
 const bank = id => BANKS.find(b => b.id === id);
 const unitOf = (id, n) => bank(id).units.find(u => u.n === n);
 const unitName = (B, u) => `${B.ul} ${u.n}` + (u.t ? ` · ${u.t}` : "");
@@ -304,6 +307,7 @@ VIEWS.cards = () => {
       <div class="sent"><div class="sl"><small>例句</small><button class="spk" data-act="saySent">🔊</button></div>
         <p class="en">${sentenceHtml(c)}</p><p class="tr">${esc(c.at)}</p></div>
       ${rel("SAT 同義字", c.sy) + rel("SAT 反義字", c.an)}
+      ${c.rf ? rel(`🌱 同字根 ${c.rf[0]}${c.rf[1] ? `（${c.rf[1]}）` : ""}`, (FAMS[c.rf[0]] || []).filter(k => k !== c.k).sort()) : ""}
       ${c.s ? `<p class="syn"><small>近義詞</small> ${esc(c.s)}</p>` : ""}
     </div>
     <div class="rate"><small>${l < 0 ? "這個字你會嗎？" : "目前：" + LV[l]}</small><div>

@@ -109,6 +109,11 @@ function inflectedCloze(c, unit, B, REL) {
 const REL = loadJs("sat-relations.js").SAT_REL || {};
 const rel = w => { const r = REL[w]; if (!r) return [[], []]; return [0, 1].map(i => (r[i] || []).filter(x => ALL.has(x) && x !== w).slice(0, 8)); };
 
+// ---- word family by root (site tools/root-family/build.py → root-family.js); the app lists family words that have a card here ----
+const RF = fs.existsSync(path.join(SRC, "root-family.js")) ? loadJs("root-family.js").ROOT_FAM : null;
+if (!RF) console.warn("  root-family.js not found: cards get no 同字根 row");
+const rootOf = k => { if (!RF || RF.w[k] === undefined) return null; const [lab, zh] = RF.r[RF.w[k]]; return [lab.replace(/；/g, " / "), zh]; };
+
 // ---- suggested difficulty 1-4 (tools/difficulty.py) ----
 const DIFF = process.env.DIFF_FILE ? JSON.parse(fs.readFileSync(process.env.DIFF_FILE, "utf8")) : null;
 if (!DIFF) { console.error("need DIFF_FILE (run tools/difficulty.py first)"); process.exit(1); }
@@ -146,6 +151,7 @@ for (const B of BANKS) {
       if (syn.length) card.sy = syn; if (ant.length) card.an = ant;
       const df = DIFF[k]; if (!df) throw new Error("no difficulty for " + k); card.df = df[0]; card.dz = Math.round(df[1] * 100);
       if (c.root) card.r = c.root; if (c.source) card.src = c.source;
+      const rf = rootOf(k); if (rf) card.rf = rf;
       if (B.id === "h" && HOT_CORE) card.hv = (HOT_CORE[u.n] || []).includes(c.word) ? 1 : 2;
       return card;
     })
