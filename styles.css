@@ -227,3 +227,7 @@ body.full .page.quiz,body.full .page.game{flex:1;overflow-y:auto}
 .hvtag { font-style: normal; font-size: .72em; font-weight: 700; padding: 1px 7px; border-radius: 999px; margin-left: 4px; vertical-align: 2px; color: #fff; }
 .hvtag.hv1 { background: #2e7d32; } .hvtag.hv2 { background: #6a1b9a; }
 .chip.ustar{background:#c9a227;border-color:#c9a227;color:#fff}
+/* 字根解析: how the root's meaning becomes the word's meaning */
+.rfn { width: 100%; margin: 2px 0 4px; padding: 7px 10px; border-left: 4px solid #e0a800; border-radius: 8px; background: #fff8e1; color: #4a3b00; font-size: .88rem; line-height: 1.55; font-weight: 600; }
+[data-theme=dark] .rfn { background: rgba(224,168,0,.16); color: #f3dfa0; }
+.popw .rfn { margin: 8px 0; }

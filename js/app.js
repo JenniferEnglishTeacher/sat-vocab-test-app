@@ -307,7 +307,7 @@ VIEWS.cards = () => {
       <div class="sent"><div class="sl"><small>例句</small><button class="spk" data-act="saySent">🔊</button></div>
         <p class="en">${sentenceHtml(c)}</p><p class="tr">${esc(c.at)}</p></div>
       ${rel("SAT 同義字", c.sy) + rel("SAT 反義字", c.an)}
-      ${c.rf ? rel(`🌱 同字根 ${c.rf[0]}${c.rf[1] ? `（${c.rf[1]}）` : ""}`, (FAMS[c.rf[0]] || []).filter(k => k !== c.k).sort()) : ""}
+      ${c.rf ? `<div class="rel"><small>🌱 同字根 ${esc(c.rf[0])}${c.rf[1] ? `（${esc(c.rf[1])}）` : ""}</small>${c.rn ? `<p class="rfn">💡 字根解析：${esc(c.rn)}</p>` : ""}${(FAMS[c.rf[0]] || []).filter(k => k !== c.k).sort().map(w => `<button class="chip" data-act="pop" data-w="${esc(w)}">${esc(w)}</button>`).join("")}</div>` : ""}
       ${c.s ? `<p class="syn"><small>近義詞</small> ${esc(c.s)}</p>` : ""}
     </div>
     <div class="rate"><small>${l < 0 ? "這個字你會嗎？" : "目前：" + LV[l]}</small><div>
@@ -337,6 +337,7 @@ function popWord(k, say) {
   hush(); speak(say || c.w);
   sheet(`<div class="popw"><h2>${esc(c.w)} <button class="spk" data-act="say" data-t="${esc(c.w)}">🔊</button></h2><small>${esc(c.p)} · ${esc(bank(c.bank).name)} ${bank(c.bank).ul} ${c.unit}${lv(c.k) >= 0 ? " · " + LV[lv(c.k)] : ""}</small>
     <p class="def">${esc(c.d)}</p><p class="zh">${esc(c.z)}</p>
+    ${c.rn ? `<p class="rfn">💡 ${c.rf ? `${esc(c.rf[0])}${c.rf[1] ? `（${esc(c.rf[1])}）` : ""}：` : ""}${esc(c.rn)}</p>` : ""}
     <div class="addlv"><small>新增至</small><div>${LVBTN.map(([n, t]) => `<button class="r${n} ${lv(c.k) === n ? "on" : ""}" data-act="setlv" data-w="${esc(c.k)}" data-l="${n}">${t}</button>`).join("")}</div></div>
     <button class="btn primary" data-act="openWord" data-w="${esc(c.k)}">開啟這張字卡</button></div>`);
 }
