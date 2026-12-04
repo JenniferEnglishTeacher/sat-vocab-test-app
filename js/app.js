@@ -45,9 +45,11 @@ async function loadBanks() {
   })));
   FAMS = {};                                     // 同字根: root label -> every word in the app with that root
   CARDS.forEach(c => { if (c.rf) { const f = FAMS[c.rf[0]] = FAMS[c.rf[0]] || []; if (!f.includes(c.k)) f.push(c.k); } });
+  RN = {};                                       // 字根字首解析 by word (bank c cards carry none, so the pop-up looks here)
+  CARDS.forEach(c => { if (c.rn && !RN[c.k]) RN[c.k] = [c.rn, c.rf || null]; });
   ready = true;
 }
-let FAMS = {};
+let FAMS = {}, RN = {};
 const bank = id => BANKS.find(b => b.id === id);
 const unitOf = (id, n) => bank(id).units.find(u => u.n === n);
 const unitName = (B, u) => `${B.ul} ${u.n}` + (u.t ? ` · ${u.t}` : "");
@@ -337,7 +339,7 @@ function popWord(k, say) {
   hush(); speak(say || c.w);
   sheet(`<div class="popw"><h2>${esc(c.w)} <button class="spk" data-act="say" data-t="${esc(c.w)}">🔊</button></h2><small>${esc(c.p)} · ${esc(bank(c.bank).name)} ${bank(c.bank).ul} ${c.unit}${lv(c.k) >= 0 ? " · " + LV[lv(c.k)] : ""}</small>
     <p class="def">${esc(c.d)}</p><p class="zh">${esc(c.z)}</p>
-    ${c.rn ? `<p class="rfn">💡 ${c.rf ? `${esc(c.rf[0])}${c.rf[1] ? `（${esc(c.rf[1])}）` : ""}：` : ""}${esc(c.rn)}</p>` : ""}
+    ${(n => n ? `<p class="rfn">💡 ${n[1] ? `${esc(n[1][0])}${n[1][1] ? `（${esc(n[1][1])}）` : ""}：` : ""}${esc(n[0])}</p>` : "")(RN[c.k])}
     <div class="addlv"><small>新增至</small><div>${LVBTN.map(([n, t]) => `<button class="r${n} ${lv(c.k) === n ? "on" : ""}" data-act="setlv" data-w="${esc(c.k)}" data-l="${n}">${t}</button>`).join("")}</div></div>
     <button class="btn primary" data-act="openWord" data-w="${esc(c.k)}">開啟這張字卡</button></div>`);
 }

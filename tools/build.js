@@ -151,7 +151,8 @@ for (const B of BANKS) {
       if (syn.length) card.sy = syn; if (ant.length) card.an = ant;
       const df = DIFF[k]; if (!df) throw new Error("no difficulty for " + k); card.df = df[0]; card.dz = Math.round(df[1] * 100);
       if (c.root) card.r = c.root; if (c.source) card.src = c.source;
-      const rf = rootOf(k); if (rf) { card.rf = rf; const rn = (RF.n || {})[k]; if (rn) card.rn = rn; }   // rn = 字根解析 (繁中): root meaning → word meaning
+      const rf = rootOf(k); if (rf) card.rf = rf;
+      const rn = RF && (RF.n || {})[k]; if (rn) card.rn = rn;   // rn = 字根字首解析 (繁中) — every word that has one, in a root family or not (shown in the word pop-up)
       if (B.id === "h" && HOT_CORE) card.hv = (HOT_CORE[u.n] || []).includes(c.word) ? 1 : 2;
       return card;
     })
