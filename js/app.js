@@ -309,7 +309,7 @@ VIEWS.cards = () => {
       <div class="sent"><div class="sl"><small>例句</small><button class="spk" data-act="saySent">🔊</button></div>
         <p class="en">${sentenceHtml(c)}</p><p class="tr">${esc(c.at)}</p></div>
       ${rel("SAT 同義字", c.sy) + rel("SAT 反義字", c.an)}
-      ${c.rf ? `<div class="rel"><small>🌱 同字根 ${esc(c.rf[0])}${c.rf[1] ? `（${esc(c.rf[1])}）` : ""}</small>${c.rn ? `<p class="rfn">💡 字根解析：${esc(c.rn)}</p>` : ""}${(FAMS[c.rf[0]] || []).filter(k => k !== c.k).sort().map(w => `<button class="chip" data-act="pop" data-w="${esc(w)}">${esc(w)}</button>`).join("")}</div>` : ""}
+      ${c.rf ? `<div class="rel"><small>🌱 同字根 ${esc(c.rf[0])}${c.rf[1] ? `（${esc(c.rf[1])}）` : ""}</small>${c.rn ? `<p class="rfn">💡 字根解析：${esc(c.rn)}</p>` : ""}${(FAMS[c.rf[0]] || []).filter(k => k !== c.k).sort().map(w => `<button class="chip" data-act="pop" data-w="${esc(w)}">${esc(w)}</button>`).join("")}</div>` : (c.rn ? `<div class="rel"><p class="rfn">💡 ${c.rn.includes("【") ? "聯想記憶" : "字根解析"}：${esc(c.rn)}</p></div>` : "")}
       ${c.s ? `<p class="syn"><small>近義詞</small> ${esc(c.s)}</p>` : ""}
     </div>
     <div class="rate"><small>${l < 0 ? "這個字你會嗎？" : "目前：" + LV[l]}</small><div>
